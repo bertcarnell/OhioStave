@@ -1,0 +1,341 @@
+/* Ohio Stave Company - shared styles
+   Recreates the look of the original 2011 site (burgundy gradient,
+   white/yellow text, wood-grain logo) in a layout that resizes for
+   phones and wide screens. */
+
+:root {
+  --burgundy: #993366;
+  --yellow: #ffff99;
+  --gold: #ffcc00;
+  --orange: #ff9900;
+  --frame: #ccffff;
+  --navy: #000066;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: #fff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  /* The original 801x8 gradient strip, stretched to the window width */
+  background: var(--burgundy) url("background.jpg") repeat-y top center;
+  background-size: 100% auto;
+  min-height: 100vh;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--yellow); }
+a:hover, a:focus { color: #fff; }
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 2.5rem;
+}
+
+/* ---------- Header: logo + navigation ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.site-header .logo { display: block; flex: 0 0 auto; }
+.site-header .logo img { display: block; width: 210px; }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.25rem;
+  font-size: 1.05rem;
+}
+
+.site-nav a { color: var(--yellow); text-shadow: 1px 1px 1px #000; }
+
+/* ---------- Notice that the company has closed ---------- */
+
+.closed-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 0.9rem;
+  border-left: 4px solid var(--gold);
+  background: rgba(0, 0, 0, 0.25);
+  font-size: 0.95rem;
+}
+
+/* ---------- Home page ---------- */
+
+.tagline {
+  font-family: Verdana, Geneva, sans-serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.home-title {
+  font-family: "Arial Black", "Arial Bold", Gadget, sans-serif;
+  color: var(--gold);
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  margin: 0.25rem 0 0;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.motto {
+  font-family: Verdana, Geneva, sans-serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-align: right;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(170px, 210px) minmax(200px, 300px) 1fr;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.contact {
+  font-family: "Arial Black", "Arial Bold", Gadget, sans-serif;
+  font-size: 0.8rem;
+  color: var(--yellow);
+  text-align: center;
+  line-height: 1.6;
+}
+.contact p { margin: 0 0 0.9rem; }
+
+.home-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid #fff;
+}
+
+.home-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.home-menu a { color: #fff; }
+.home-menu a:hover, .home-menu a:focus { color: var(--yellow); }
+.home-menu .soon { color: #e6c9d8; font-style: italic; }
+
+@media (max-width: 720px) {
+  .home-grid { grid-template-columns: 1fr; }
+  .home-photo { max-width: 320px; margin: 0 auto; width: 100%; }
+  .home-grid nav { order: -1; }
+  .home-menu { padding: 0; text-align: center; }
+  .motto { text-align: center; }
+}
+
+/* ---------- Framed photos (Plant Tour pages) ---------- */
+
+.frame {
+  display: inline-block;
+  background: var(--frame);
+  border: 2px solid var(--orange);
+  padding: 8px;
+  max-width: 100%;
+  vertical-align: top;
+}
+.frame img { display: block; }
+.frame.gold { border-color: var(--gold); }
+
+.photo-page { text-align: left; }
+.photo-page h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  color: var(--yellow);
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+  margin: 0 0 0.75rem;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Plant Tour thumbnail panels */
+.tour-panel {
+  background: var(--navy);
+  border: 1px solid #000;
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.tour-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  padding: 0 1rem;
+}
+.thumb {
+  display: block;
+  text-decoration: none;
+  color: var(--yellow);
+  text-align: center;
+  font-size: 0.95rem;
+}
+.thumb .frame img { width: 100%; height: auto; }
+.thumb span { display: block; margin-top: 0.35rem; }
+
+/* ---------- Air views ---------- */
+
+.air-view { margin: 0 0 2.5rem; }
+.air-view h2 {
+  color: #ffff00;
+  font-size: 1.4rem;
+  margin: 0 0 0.6rem;
+}
+
+/* ---------- Heritage page ---------- */
+
+.person {
+  display: grid;
+  grid-template-columns: minmax(160px, 260px) 1fr;
+  gap: 1rem 1.5rem;
+  align-items: start;
+  margin: 0 0 3rem;
+}
+.person img { display: block; width: 100%; }
+.person h2 {
+  font-weight: normal;
+  font-size: 1.4rem;
+  color: var(--yellow);
+  margin: 0 0 1rem;
+}
+.person h2 .dates {
+  font-size: 1rem;
+  margin-left: 1.25rem;
+  white-space: nowrap;
+}
+.person p, .prose p { margin: 0 0 1rem; color: #ffffcc; }
+.person.no-photo { grid-template-columns: 1fr; }
+
+@media (max-width: 640px) {
+  .person { grid-template-columns: 1fr; }
+  .person img { max-width: 220px; }
+}
+
+/* ---------- Policy page ---------- */
+
+.letterhead {
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--yellow);
+  margin: 0 0 2rem;
+  line-height: 1.3;
+}
+.letterhead .name { font-size: clamp(1.4rem, 4.5vw, 1.9rem); }
+.letterhead .small { font-size: 0.85rem; }
+
+.policy p {
+  font-weight: bold;
+  color: #ffff66;
+  margin: 0 0 1.2rem;
+}
+
+/* ---------- Slide shows ---------- */
+
+.slideshow { max-width: 900px; }
+
+.slide {
+  background: rgba(0, 0, 0, 0.18);
+  border: 2px solid var(--gold);
+  padding: 1rem 1.25rem 1.25rem;
+  margin: 0 0 1.5rem;
+}
+.slide h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--yellow);
+  font-size: clamp(1.25rem, 4vw, 1.9rem);
+  margin: 0 0 0.75rem;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+}
+.slide img {
+  display: block;
+  margin: 0 auto 0.75rem;
+  max-height: 70vh;
+  width: auto;
+  border: 1px solid #000;
+}
+.slide .img-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.slide .img-row img { max-height: 260px; margin: 0; }
+.slide ul {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.slide li { margin: 0 0 0.5rem; }
+
+/* When JavaScript runs, show one slide at a time */
+.js .slideshow .slide { display: none; }
+.js .slideshow .slide.active { display: block; }
+
+.slide-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.js .slide-controls { display: flex; }
+.slide-controls button {
+  font: inherit;
+  font-weight: bold;
+  color: var(--navy);
+  background: var(--frame);
+  border: 2px solid var(--gold);
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+  min-width: 6.5rem;
+}
+.slide-controls button:disabled { opacity: 0.45; cursor: default; }
+.slide-controls .counter { min-width: 5rem; text-align: center; }
+
+.slide-list {
+  font-size: 0.95rem;
+  columns: 2 14rem;
+  margin: 1.5rem 0 0;
+}
+.slide-list a { cursor: pointer; }
+
+/* ---------- Misc ---------- */
+
+.placeholder {
+  max-width: 40rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--gold);
+  padding: 1rem 1.5rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #e6c9d8;
+}
+.site-footer a { color: #e6c9d8; }
