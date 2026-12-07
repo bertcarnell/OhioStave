@@ -92,6 +92,17 @@ a:hover, a:focus { color: #fff; }
   text-shadow: 2px 2px 0 #000;
 }
 
+.home-header {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.home-header > div { flex: 0 1 453px; }
+.home-img0 { flex: 0 0 auto; border: 1px solid #fff; margin-bottom: 2.3rem; }
+.home-banner { margin: 0.4rem 0 0; line-height: 0; }
+.home-banner img { width: 453px; max-width: 100%; }
+
 .motto {
   font-family: Verdana, Geneva, sans-serif;
   font-weight: bold;
@@ -102,7 +113,7 @@ a:hover, a:focus { color: #fff; }
 
 .home-grid {
   display: grid;
-  grid-template-columns: minmax(170px, 210px) minmax(200px, 300px) 1fr;
+  grid-template-columns: minmax(170px, 210px) 231px 1fr;
   gap: 1.5rem 2.5rem;
   align-items: start;
 }
@@ -119,9 +130,8 @@ a:hover, a:focus { color: #fff; }
 .home-photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border: 1px solid #fff;
+  max-width: 231px;
+  margin: 0 auto;
 }
 
 .home-menu {
@@ -137,7 +147,9 @@ a:hover, a:focus { color: #fff; }
 
 @media (max-width: 720px) {
   .home-grid { grid-template-columns: 1fr; }
-  .home-photo { max-width: 320px; margin: 0 auto; width: 100%; }
+  .home-photo { margin: 0 auto; width: 100%; }
+  .home-header { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .home-img0 { margin-bottom: 0; }
   .home-grid nav { order: -1; }
   .home-menu { padding: 0; text-align: center; }
   .motto { text-align: center; }
